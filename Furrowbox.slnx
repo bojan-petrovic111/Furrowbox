@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Furrowbox.Api/Furrowbox.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Furrowbox.Api.Tests/Furrowbox.Api.Tests.csproj" />
+  </Folder>
+</Solution>

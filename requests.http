@@ -1,0 +1,53 @@
+### Health
+GET http://localhost:5000/health
+
+### Pickup sites
+GET http://localhost:5000/api/v1/sites
+
+### Members
+GET http://localhost:5000/api/v1/members
+
+### Sign up a member
+POST http://localhost:5000/api/v1/members
+Content-Type: application/json
+
+{
+  "name": "Gus Lindqvist",
+  "share": "Full",
+  "siteCode": "LIBRARY",
+  "dislikes": ["radishes"]
+}
+
+### Skip a week (use a Monday; closes two days before pickup)
+POST http://localhost:5000/api/v1/members/{{memberId}}/holds
+Content-Type: application/json
+
+{
+  "week": "2026-12-14"
+}
+
+### Next week (use the coming Monday)
+GET http://localhost:5000/api/v1/weeks/2026-12-07
+
+### Add a crop to the harvest
+POST http://localhost:5000/api/v1/weeks/2026-12-07/harvest
+Content-Type: application/json
+
+{
+  "crop": "Garlic",
+  "unit": "head",
+  "quantity": 20,
+  "smallPortion": 2
+}
+
+### Preview the boxes
+POST http://localhost:5000/api/v1/weeks/2026-12-07/preview
+
+### Pack and lock the week
+POST http://localhost:5000/api/v1/weeks/2026-12-07/pack
+
+### Library boxes
+GET http://localhost:5000/api/v1/weeks/2026-12-07/boxes?site=LIBRARY
+
+### Pick up a box (on its pickup day)
+POST http://localhost:5000/api/v1/boxes/{{boxId}}/pickup
